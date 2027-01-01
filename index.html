@@ -24,7 +24,7 @@
 </div></div></header>
 <div id="note" hidden><div class="row"><span id="notet"></span><button id="noteb"></button></div></div>
 <section class="band"><div class="in"><h2 style="margin-bottom:18px">Today's Bible reading</h2><div class="rd" id="rd"></div></div></section>
-<section class="band pale"><div class="in"><div class="plan"><div><h2>My sermons this week</h2><u id="pu" role="img"><i id="pi"></i></u><p><b id="pg"></b></p><p id="ps"></p></div><button id="pedit">Change my plans</button></div><h2>Your last 14 days</h2><div class="days" id="days"></div><h2>Progress by series</h2><div class="bars" id="bars"></div></div></section>
+<section class="band pale"><div class="in"><div class="plan"><div><h2>My sermons this week</h2><u id="pu" role="img"><i id="pi"></i></u><p><b id="pg"></b></p><p id="ps"></p></div><button id="pedit">Change my plans</button></div><h2>Your last 14 days</h2><div class="days" id="days" style="margin-bottom:16px"></div><button class="go" id="share" style="margin-bottom:34px">Share my progress</button><h2>Progress by series</h2><div class="bars" id="bars"></div></div></section>
 <main class="band"><div class="in"><h2>All sermons</h2>
 <div class="tools"><input id="q" type="search" placeholder="Search title, place, date or notes" aria-label="Search sermons"><select id="f" aria-label="Show"><option value="all">All sermons</option><option value="todo">Still to hear</option><option value="done">Listened</option><option value="sum">With my summary</option></select><button id="add">Add sermons</button></div>
 <p class="hint">All 1,205 sermons in your plan, in order, and one extra from <a href="https://branham.org/">branham.org</a>. Tap a series or year to open it.</p>
@@ -61,6 +61,8 @@
 <div><label for="pk">Sermons</label><select id="pk"><option value="pdf">The sermon plan, day by day (about 2 years)</option><option value="day">My own pace: sermons a day</option><option value="week">My own pace: sermons a week</option><option value="min">My own pace: minutes a day</option></select></div>
 <div id="pnw"><label for="pn">How many</label><input id="pn" type="number" inputmode="numeric" min="1" max="600"></div><p id="pv"></p>
 <div class="row"><button class="go" id="pgo">Save my plans</button><span class="hint" id="pe" role="status"></span></div></div></dialog>
+<dialog id="sdl" aria-labelledby="sh"><div class="dh"><h3 id="sh">Share my progress</h3><button id="sx">Close</button></div><div class="db"><div><label for="smsg">Your message</label><textarea id="smsg" style="min-height:190px"></textarea><p class="hint">Change anything you like. Your summaries and notes are never included, and nothing is sent until you choose who to send it to.</p></div>
+<div class="row"><button class="go" id="sgo">Share</button><a class="btn" id="swa" target="_blank" rel="noopener">WhatsApp</a><button id="scopy">Copy</button><span class="hint" id="sst" role="status"></span></div></div></dialog>
 <dialog id="rdl" aria-labelledby="rt"><div class="dh"><div><h3 id="rt"></h3><p id="rs"></p></div><button id="rx">Close</button></div><div class="db" id="rl" style="gap:0"></div></dialog>
 <script src="store.js"></script>
 <script src="app.js"></script>

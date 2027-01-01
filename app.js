@@ -184,6 +184,19 @@ $("asave").onclick=async()=>{const lines=$("bulk").value.split("\n").filter(l=>l
 })();
 let seen=day();setInterval(()=>{if(day()!==seen){seen=day();draw()}},60000);
 
+// sharing: a plain message the person can edit; it never holds summaries or notes
+function message(){const L=all(),td=day(),n=dayNo(),D=L.filter(s=>get(s.id).done),now=D.filter(s=>get(s.id).done===td),part=L.filter(s=>!get(s.id).done&&get(s.id).log?.[td]>0),
+  read=Object.keys(PLANS).flatMap(id=>PLANS[id].r.filter((_,i)=>get(id).ticks?.[i+1]===td)),k=+$("f2").textContent||0,o=[];
+ o.push(plan().k=="pdf"&&n>=1&&n<=LAST?`My sermon listening, day ${n}`:"My sermon listening");
+ if(now.length)o.push("Heard today: "+now.map(s=>s.t).join("; "));
+ if(part.length)o.push("Listening to: "+part.map(s=>`${s.t} (${hm(get(s.id).at||0)} so far)`).join("; "));
+ if(read.length)o.push("Read today: "+read.join("; "));
+ o.push(`So far: ${D.length} ${D.length==1?"sermon":"sermons"}`+(k>1?`, ${k} days in a row`:""));return o.join("\n")}
+const wa=()=>{$("swa").href="https://wa.me/?text="+encodeURIComponent($("smsg").value)};
+$("share").onclick=()=>{if(!ready)return;$("smsg").value=message();$("sst").textContent="";$("sgo").hidden=!navigator.share;wa();$("sdl").showModal()};
+$("smsg").oninput=wa;$("sx").onclick=()=>$("sdl").close();
+$("sgo").onclick=async()=>{try{await navigator.share({text:$("smsg").value});$("sdl").close()}catch(e){if(e.name!="AbortError")$("sst").textContent="Sharing did not open. Try WhatsApp or Copy."}};
+$("scopy").onclick=async()=>{try{await navigator.clipboard.writeText($("smsg").value);$("sst").textContent="Copied. Paste it into any chat."}catch(e){$("smsg").select();$("sst").textContent="Press and hold the message to copy it."}};
 // installing, updates and the backup reminder share one bar under the header
 let ask=null,fresh2=null,hideNote=false;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);

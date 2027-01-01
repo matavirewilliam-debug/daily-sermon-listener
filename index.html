@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Daily Sermon Listener</title>
+<meta name="description" content="Follow a daily plan of William Branham's sermons and Bible reading, tick each day and write your own notes. Free, private and works offline.">
+<meta name="theme-color" content="#641233"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Sermons"><link rel="stylesheet" href="style.css"></head><body>
+<noscript><p>This app needs JavaScript to run.</p></noscript>
+<div id="msg" role="status">Opening your saved progress…</div>
+<header class="band hero"><div class="in"><div>
+<h1>Daily sermon listener</h1>
+<p class="sub" id="tl">Today's sermon</p><p class="t" id="tt"></p><p class="sub" id="ts"></p><div class="now2" id="bar" hidden><i></i></div>
+<div class="row"><button class="go" id="tick" disabled>Tick as listened</button><button id="topen">Write my summary</button><button id="undo" hidden>Undo last tick</button></div>
+</div><div>
+<svg viewBox="0 0 480 250" role="img" aria-label="Tape reels showing your progress">
+<rect x="4" y="4" width="472" height="242" rx="14" fill="#3b081d"/><rect x="4" y="4" width="472" height="242" rx="14" fill="none" stroke="#8e3556" stroke-width="2"/>
+<path id="tape" fill="none" stroke="#c98a5a" stroke-width="3"/>
+<g id="reels"></g>
+<rect x="196" y="190" width="88" height="40" rx="5" fill="#f3d9e0"/><rect x="196" y="218" width="88" height="12" rx="5" fill="#c9a3b0"/><rect x="230" y="196" width="20" height="14" rx="2" fill="#641233"/>
+</svg>
+<div class="facts"><div><b id="f1">–</b><span id="f1l">listened</span></div><div><b id="f2">–</b><span>day streak</span></div><div><b id="f3">–</b><span>summaries written</span></div></div>
+</div></div></header>
+<div id="note" hidden><div class="row"><span id="notet"></span><button id="noteb"></button></div></div>
+<section class="band"><div class="in"><h2 style="margin-bottom:18px">Today's Bible reading</h2><div class="rd" id="rd"></div></div></section>
+<section class="band pale"><div class="in"><div class="plan"><div><h2>My sermons this week</h2><u id="pu" role="img"><i id="pi"></i></u><p><b id="pg"></b></p><p id="ps"></p></div><button id="pedit">Change my plans</button></div><h2>Your last 14 days</h2><div class="days" id="days"></div><h2>Progress by series</h2><div class="bars" id="bars"></div></div></section>
+<main class="band"><div class="in"><h2>All sermons</h2>
+<div class="tools"><input id="q" type="search" placeholder="Search title, place, date or notes" aria-label="Search sermons"><select id="f" aria-label="Show"><option value="all">All sermons</option><option value="todo">Still to hear</option><option value="done">Listened</option><option value="sum">With my summary</option></select><button id="add">Add sermons</button></div>
+<p class="hint">All 1,205 sermons in your plan, in order, and one extra from <a href="https://branham.org/">branham.org</a>. Tap a series or year to open it.</p>
+<div id="list"></div></div></main>
+<section class="band pale"><div class="in"><h2>Keep your own copy</h2><p style="margin:8px 0 14px;max-width:65ch">Your progress is kept only on this device. If the device is lost or its browser data is cleared, it is gone unless you have a backup, so save one every month. The backup file can be put back into this app. The summaries file is for reading or printing.</p>
+<div class="row"><button class="go" id="bsave">Save a backup</button><button id="bread">Save my summaries to read</button><button id="bput">Put a backup back</button><input id="bfile" type="file" accept=".json,application/json" aria-label="Choose a backup file" hidden></div><p class="hint" id="bst" role="status" style="margin-top:10px"></p></div></section>
+
+<footer class="band"><div class="in"><h2 style="margin-bottom:12px">About this app</h2>
+<p>This is a personal listening tracker made by a listener. It is not an official app, and it is not connected with or endorsed by Voice of God Recordings.</p>
+<p>The recordings and sermon texts belong to Voice of God Recordings. This app holds only titles, dates, places and lengths, and links to where the sermons are published on <a href="https://branham.org/" target="_blank" rel="noopener">branham.org</a>.</p>
+<p>There is no account. Your ticks and notes stay on your device and are not sent to anyone.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h3 id="dt"></h3><p id="dd"></p></div><button id="dx">Close</button></div><div class="db">
+<div class="row"><button class="go" id="dtick"></button><button id="dnext">Make this next</button><button id="ddel">Remove from list</button></div>
+<div class="row" id="lk"><a class="btn" id="la" target="_blank" rel="noopener">Listen on branham.org</a><a class="btn" id="lp" target="_blank" rel="noopener">Open the sermon PDF</a></div>
+<div id="dplace"><h3>Where I stopped</h3><div class="place"><div><label for="ph">Hours</label><input id="ph" type="number" inputmode="numeric" min="0" max="12" placeholder="0"></div><div><label for="pm">Minutes</label><input id="pm" type="number" inputmode="numeric" min="0" max="59" placeholder="0"></div><button id="psv">Save my place</button></div><p class="hint" id="pst" role="status" style="margin-top:6px"></p></div>
+<div id="dwhen"><label for="when">Date listened</label><input id="when" type="date"></div>
+<div id="mine"><h3>My summary</h3>
+<label for="gist">What was the sermon about?</label><textarea id="gist" class="sm" maxlength="40000" placeholder="In a few sentences, in your own words"></textarea>
+<label for="pts">Main points</label><textarea id="pts" maxlength="40000" placeholder="One point on each line"></textarea>
+<label for="scr">Scriptures</label><textarea id="scr" class="sm" maxlength="40000" placeholder="John 14:12, Hebrews 13:8…"></textarea>
+<label for="learn">What I learned</label><textarea id="learn" class="sm" maxlength="40000" placeholder="What will you remember or put into practice?"></textarea>
+<label for="notes">Other notes</label><textarea id="notes" class="sm" maxlength="40000" placeholder="Questions, quotes, paragraph numbers…"></textarea>
+<div class="row"><button id="copy">Copy my summary</button><span class="hint" id="nst" role="status">Saves as you type.</span></div></div>
+<div id="old" hidden><h3>Earlier summary by Claude</h3><div id="sum" class="sum"></div><button id="odel" style="margin-top:10px">Remove this summary</button></div>
+</div></dialog>
+<dialog id="adl" aria-labelledby="at"><div class="dh"><h3 id="at">Add sermons</h3><button id="ax">Close</button></div><div class="db"><div><label for="bulk">One per line: date code, then title</label><textarea id="bulk" placeholder="58-0720 A title&#10;59-1223 Another title"></textarea><p class="hint">You can paste a long list at once. Sermons already in your list are skipped.</p></div><div class="row"><button class="go" id="asave">Add to my list</button><span id="ast" class="hint" role="status"></span></div></div></dialog>
+
+<dialog id="pdl" aria-labelledby="pt"><div class="dh"><h3 id="pt">My plans</h3><button id="px">Close</button></div><div class="db">
+<p id="hello" hidden>Welcome. Choose what you would like to follow and when to start. You can change this at any time.</p>
+<p id="iosn" hidden><b>On iPhone or iPad, do this first:</b> in Safari tap Share, then Add to Home Screen, and open the app from there. The Home Screen app keeps its own separate progress.</p>
+<div id="old2" class="row" hidden><button id="have">I have a backup file to put back</button></div>
+<div><label for="pf">Start my plans on</label><input id="pf" type="date"><p class="hint">Day 1 of each plan falls on this date. Changing it keeps your ticks.</p></div>
+<div><label class="check"><input id="s_nt" type="checkbox" checked>New Testament in 1 month</label><label class="check"><input id="s_bible" type="checkbox" checked>Whole Bible in 6 months</label></div>
+<div><label for="pk">Sermons</label><select id="pk"><option value="pdf">The sermon plan, day by day (about 2 years)</option><option value="day">My own pace: sermons a day</option><option value="week">My own pace: sermons a week</option><option value="min">My own pace: minutes a day</option></select></div>
+<div id="pnw"><label for="pn">How many</label><input id="pn" type="number" inputmode="numeric" min="1" max="600"></div><p id="pv"></p>
+<div class="row"><button class="go" id="pgo">Save my plans</button><span class="hint" id="pe" role="status"></span></div></div></dialog>
+<dialog id="rdl" aria-labelledby="rt"><div class="dh"><div><h3 id="rt"></h3><p id="rs"></p></div><button id="rx">Close</button></div><div class="db" id="rl" style="gap:0"></div></dialog>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body></html>
